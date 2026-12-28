@@ -1,0 +1,275 @@
+{
+ "can": {
+  "overexposed": {
+   "n": 27,
+   "aupro05": 0.0,
+   "aupro30": 0.7145
+  },
+  "regular": {
+   "n": 27,
+   "aupro05": 0.0,
+   "aupro30": 0.717
+  },
+  "shift_1": {
+   "n": 27,
+   "aupro05": 0.0,
+   "aupro30": 0.6611
+  },
+  "shift_2": {
+   "n": 27,
+   "aupro05": 0.0,
+   "aupro30": 0.6115
+  },
+  "shift_3": {
+   "n": 27,
+   "aupro05": 0.0,
+   "aupro30": 0.5865
+  },
+  "underexposed": {
+   "n": 27,
+   "aupro05": 0.0,
+   "aupro30": 0.6855
+  }
+ },
+ "fabric": {
+  "overexposed": {
+   "n": 26,
+   "aupro05": 0.2602,
+   "aupro30": 0.3622
+  },
+  "regular": {
+   "n": 26,
+   "aupro05": 0.2375,
+   "aupro30": 0.3623
+  },
+  "shift_1": {
+   "n": 26,
+   "aupro05": 0.2524,
+   "aupro30": 0.3674
+  },
+  "shift_2": {
+   "n": 26,
+   "aupro05": 0.187,
+   "aupro30": 0.3692
+  },
+  "shift_3": {
+   "n": 26,
+   "aupro05": 0.2279,
+   "aupro30": 0.3801
+  },
+  "underexposed": {
+   "n": 26,
+   "aupro05": 0.2099,
+   "aupro30": 0.356
+  }
+ },
+ "fruit_jelly": {
+  "overexposed": {
+   "n": 20,
+   "aupro05": 0.5488,
+   "aupro30": 0.757
+  },
+  "regular": {
+   "n": 20,
+   "aupro05": 0.5433,
+   "aupro30": 0.7564
+  },
+  "shift_1": {
+   "n": 20,
+   "aupro05": 0.5515,
+   "aupro30": 0.7555
+  },
+  "underexposed": {
+   "n": 20,
+   "aupro05": 0.5397,
+   "aupro30": 0.7518
+  }
+ },
+ "rice": {
+  "overexposed": {
+   "n": 22,
+   "aupro05": 0.3115,
+   "aupro30": 0.538
+  },
+  "regular": {
+   "n": 22,
+   "aupro05": 0.3227,
+   "aupro30": 0.5469
+  },
+  "shift_1": {
+   "n": 22,
+   "aupro05": 0.3301,
+   "aupro30": 0.5558
+  },
+  "shift_2": {
+   "n": 22,
+   "aupro05": 0.3277,
+   "aupro30": 0.5718
+  },
+  "shift_3": {
+   "n": 22,
+   "aupro05": 0.3657,
+   "aupro30": 0.5952
+  },
+  "underexposed": {
+   "n": 22,
+   "aupro05": 0.3304,
+   "aupro30": 0.5494
+  }
+ },
+ "sheet_metal": {
+  "overexposed": {
+   "n": 19,
+   "aupro05": 0.282,
+   "aupro30": 0.5162
+  },
+  "regular": {
+   "n": 19,
+   "aupro05": 0.2868,
+   "aupro30": 0.5378
+  },
+  "shift_1": {
+   "n": 19,
+   "aupro05": 0.2548,
+   "aupro30": 0.5012
+  },
+  "shift_2": {
+   "n": 19,
+   "aupro05": 0.2542,
+   "aupro30": 0.4945
+  },
+  "shift_3": {
+   "n": 19,
+   "aupro05": 0.2506,
+   "aupro30": 0.514
+  },
+  "underexposed": {
+   "n": 19,
+   "aupro05": 0.2908,
+   "aupro30": 0.5591
+  }
+ },
+ "vial": {
+  "overexposed": {
+   "n": 20,
+   "aupro05": 0.6909,
+   "aupro30": 0.9105
+  },
+  "regular": {
+   "n": 20,
+   "aupro05": 0.6923,
+   "aupro30": 0.9196
+  },
+  "shift_1": {
+   "n": 20,
+   "aupro05": 0.6552,
+   "aupro30": 0.9122
+  },
+  "shift_2": {
+   "n": 20,
+   "aupro05": 0.6852,
+   "aupro30": 0.9183
+  },
+  "shift_3": {
+   "n": 20,
+   "aupro05": 0.68,
+   "aupro30": 0.9191
+  },
+  "shift_4": {
+   "n": 20,
+   "aupro05": 0.6361,
+   "aupro30": 0.9098
+  },
+  "underexposed": {
+   "n": 20,
+   "aupro05": 0.6725,
+   "aupro30": 0.8683
+  }
+ },
+ "wallplugs": {
+  "overexposed": {
+   "n": 25,
+   "aupro05": 0.1702,
+   "aupro30": 0.3859
+  },
+  "regular": {
+   "n": 25,
+   "aupro05": 0.1722,
+   "aupro30": 0.3855
+  },
+  "shift_1": {
+   "n": 25,
+   "aupro05": 0.1636,
+   "aupro30": 0.4319
+  },
+  "shift_2": {
+   "n": 25,
+   "aupro05": 0.2121,
+   "aupro30": 0.3715
+  },
+  "shift_3": {
+   "n": 25,
+   "aupro05": 0.1555,
+   "aupro30": 0.4084
+  },
+  "underexposed": {
+   "n": 25,
+   "aupro05": 0.1717,
+   "aupro30": 0.39
+  }
+ },
+ "walnuts": {
+  "overexposed": {
+   "n": 25,
+   "aupro05": 0.5606,
+   "aupro30": 0.8395
+  },
+  "regular": {
+   "n": 25,
+   "aupro05": 0.5612,
+   "aupro30": 0.8442
+  },
+  "shift_1": {
+   "n": 25,
+   "aupro05": 0.4589,
+   "aupro30": 0.8053
+  },
+  "shift_2": {
+   "n": 25,
+   "aupro05": 0.5481,
+   "aupro30": 0.8299
+  },
+  "shift_3": {
+   "n": 25,
+   "aupro05": 0.4965,
+   "aupro30": 0.8125
+  },
+  "underexposed": {
+   "n": 25,
+   "aupro05": 0.5559,
+   "aupro30": 0.8454
+  }
+ },
+ "_agg": {
+  "all_nonregular": {
+   "n": 39,
+   "aupro05": 0.3407,
+   "aupro30": 0.6234
+  },
+  "shift": {
+   "n": 23,
+   "aupro05": 0.3345,
+   "aupro30": 0.621
+  },
+  "overexposed": {
+   "n": 8,
+   "aupro05": 0.353,
+   "aupro30": 0.628
+  },
+  "underexposed": {
+   "n": 8,
+   "aupro05": 0.3464,
+   "aupro30": 0.6257
+  }
+ }
+}

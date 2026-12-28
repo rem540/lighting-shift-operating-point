@@ -1,0 +1,28 @@
+%% Cover letter — Journal of Electronic Imaging (SPIE)
+\documentclass[10pt,a4paper]{letter}
+\usepackage[margin=2cm]{geometry}
+\usepackage{url}
+\signature{Jianfei Zhao}
+\address{School of Integrated Circuits and Information Engineering\\
+Guangdong Polytechnic Normal University\\
+Guangzhou 510450, Guangdong, China\\
+\url{zhaojianfei@stu.gpnu.edu.cn}}
+
+\begin{document}
+
+\begin{letter}{The Editor-in-Chief\\Journal of Electronic Imaging\\SPIE and IS\&T}
+
+\opening{Dear Editor,}
+
+I am pleased to submit the manuscript ``Illumination shift breaks the threshold: false-alarm operating points of anomaly detectors on MVTec AD 2'' for consideration as a research paper in the \emph{Journal of Electronic Imaging}.
+
+Anomaly detectors are deployed with a decision threshold calibrated on defect-free images captured under one lighting condition. This paper measures what happens to that operating point when the illumination changes, on the public test split of MVTec AD 2 (eight scenarios, 47 scenario--condition pairs, 39 of them non-regular), with a frozen-feature patch-memory scorer on three backbones. At a threshold fixed to the 95th percentile of regular-lighting good scores, the false-positive rate on good images reaches 0.26--0.43 across the 39 conditions while recall stays at 0.57--0.61: illumination shift fails as false alarms, not as missed defects. A median-anchored threshold lowers FPR to 0.09--0.16 at a recall cost of 0.12--0.22, and the damage concentrates in across-capture lighting changes while over- and under-exposure are nearly free to repair. A label-free statistic of the batch (the shift of the score lower quartile) tracks the needed correction and can trigger the anchoring only on the batches that need it. A fully oracle recalibration adds at most 0.02 recall over MAT, so the remainder is a ranking loss, and threshold-free AU-PRO moves by only 0.04 across lighting types: reporting AU-PRO without the operating point hides the failure.
+
+The paper is a benchmark analysis rather than a new detector or calibration algorithm; its deliverable is a per-condition measurement and two reporting rules for evaluations under illumination shift. We believe it fits the journal's interest in imaging measurement, machine vision, and evaluation methodology.
+
+The manuscript is original, has not been published before, and is not under consideration elsewhere. Three other manuscripts by the same author on different topics are under review at the journal (anomaly-detector threshold calibration; box-annotation convention in detection mAP; a 1972 detection-probability model on modern detectors); the four studies share no data, methods or claims. The author has no competing interests to declare. This research received no external funding. The per-image scores, the distance maps and the scripts will be released in a public repository upon acceptance.
+
+\closing{Yours sincerely,}
+
+\end{letter}
+\end{document}

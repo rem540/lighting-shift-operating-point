@@ -1,0 +1,1 @@
+industrial anomaly detection; illumination shift; threshold calibration; operating point; false-positive rate; MVTec AD 2
