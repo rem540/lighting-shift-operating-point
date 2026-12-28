@@ -1,4 +1,4 @@
-> **Draft v1 (2026-12-28)** — target venue: *Journal of Electronic Imaging* (SPIE; SCIE, 中科院 4 区, IF ~1.0, subscription/free). Status: draft, not submitted.
+> **Draft v1, rev4 (2026-12-28)** — target venue: *Journal of Electronic Imaging* (SPIE; SCIE, 中科院 4 区, IF ~1.0, subscription/free). Status: draft, not submitted.
 
 # Illumination shift breaks the threshold: false-alarm operating points of anomaly detectors on MVTec AD 2
 
@@ -64,11 +64,11 @@ MAT reduces the mean FPR to 0.093 / 0.129 / 0.161 (wide ResNet-50-2 / ResNet-18 
 
 ### 4.2 Threshold families and the λ knob
 
-Table 2 places MAT between the fixed threshold and the oracle. Partial anchoring λ = 0.5 on wide ResNet-50-2 gives FPR 0.155 at TPR 0.496 (less repair than MAT, but 0.077 more recall), so λ is an explicit knob between false alarms and missed defects. The k-shrinkage variants (k = 10, 20, 40) behave as weaker anchoring, with FPR 0.178–0.257 on wide ResNet-50-2; they help most when the good-image count n is small, which it is here (n = 5–12). MAT (k = 0, full anchoring) is the endpoint.
+Table 2 and Figure 3(a) place MAT between the fixed threshold and the oracle. Partial anchoring λ = 0.5 on wide ResNet-50-2 gives FPR 0.155 at TPR 0.496 (less repair than MAT, but 0.077 more recall), so λ is an explicit knob between false alarms and missed defects: Figure 3(a) plots the mean FPR and TPR as λ moves from 0 (fixed) to 1 (MAT), and both fall smoothly for all three backbones. The k-shrinkage variants (k = 10, 20, 40) behave as weaker anchoring, with FPR 0.178–0.257 on wide ResNet-50-2; they help most when the good-image count n is small, which it is here (n = 4–12). MAT (k = 0, full anchoring) is the endpoint.
 
 ### 4.3 The damage is concentrated in shift_*, not in exposure
 
-Table 3 splits the 39 conditions by lighting group. For wide ResNet-50-2 the fixed threshold gives FPR 0.372 on the 23 shift_* conditions, 0.230 on overexposed and 0.166 on underexposed conditions; MAT brings them to 0.090 / 0.097 / 0.098. For DINOv2 the shift_* group reaches FPR 0.552 at the fixed threshold (TPR 0.725) and 0.193 after MAT (TPR 0.426), a large repair at a large price, whereas over- and under-exposed conditions sit at FPR 0.249 / 0.277 and are repaired to 0.100 / 0.131. Over- and under-exposure mostly shift the score distribution without changing its shape (median normalised shift delta/median(regular) 0.00–0.02; inter-quartile ratio 0.95–1.03), so anchoring is close to free there. Across-capture lighting changes (shift_1–shift_4, 23 conditions) are where both the false alarms and the cost of repairing them live. Reporting the mean over all 39 conditions mixes these two regimes and understates both.
+Table 3 splits the 39 conditions by lighting group. For wide ResNet-50-2 the fixed threshold gives FPR 0.372 on the 23 shift_* conditions, 0.230 on overexposed and 0.166 on underexposed conditions; MAT brings them to 0.090 / 0.097 / 0.098. For DINOv2 the shift_* group reaches FPR 0.552 at the fixed threshold (TPR 0.725) and 0.193 after MAT (TPR 0.426), a large repair at a large price, whereas over- and under-exposed conditions sit at FPR 0.249 / 0.277 and are repaired to 0.100 / 0.131. Over- and under-exposure mostly shift the score distribution without changing its shape (median normalised shift delta/median(regular) 0.02–0.10; inter-quartile ratio 0.95–1.03), so anchoring is close to free there. Across-capture lighting changes (shift_1–shift_4, 23 conditions) are where both the false alarms and the cost of repairing them live. Reporting the mean over all 39 conditions mixes these two regimes and understates both.
 
 ### 4.4 Shape, oracle and the ranking ceiling
 
@@ -80,7 +80,7 @@ The threshold-free official metric points the other way. AU-PRO@FPR0.05 / @FPR0.
 
 ### 4.5 A label-free trigger: anchor only when the batch says so
 
-In deployment neither the lighting label nor the good/bad split of an incoming batch is known. Can an unlabeled statistic of the batch decide when to anchor? The test compares the 25th percentile of all scores in the condition with the same statistic on regular-lighting calibration scores, u25 = q25(condition batch) − q25(regular calibration). On the 39 conditions, u25 tracks the good-median shift delta with Spearman correlation 0.963 / 0.906 / 0.907 (wide ResNet-50-2 / ResNet-18 / DINOv2); the plain median difference u50 is slightly weaker (0.795 / 0.864 / 0.909). A binary policy that anchors (MAT) when u25 > tau and otherwise keeps the fixed threshold trades FPR against TPR along a curve (Table 4): on wide ResNet-50-2, anchoring the top quartile of batches (10 of 39) gives FPR 0.194 at TPR 0.504, and anchoring the top half gives 0.106 / 0.415, approaching MAT (0.093 / 0.419) with three quarters of the batches left on the fixed threshold. The trigger thus separates "quiet" from "shifted" conditions without labels, so anchoring cost is paid mostly where it is needed.
+In deployment neither the lighting label nor the good/bad split of an incoming batch is known. Can an unlabeled statistic of the batch decide when to anchor? The test compares the 25th percentile of all scores in the condition with the same statistic on regular-lighting calibration scores, u25 = q25(condition batch) − q25(regular calibration). On the 39 conditions, u25 tracks the good-median shift delta with Spearman correlation 0.963 / 0.906 / 0.907 (wide ResNet-50-2 / ResNet-18 / DINOv2); the plain median difference u50 is slightly weaker (0.795 / 0.864 / 0.909). A binary policy that anchors (MAT) when u25 > tau and otherwise keeps the fixed threshold trades FPR against TPR along a curve (Table 4, Figure 3(b)): on wide ResNet-50-2, anchoring the top quartile of batches (10 of 39) gives FPR 0.194 at TPR 0.504, and anchoring the top half gives 0.106 / 0.415, approaching MAT (0.093 / 0.419) with three quarters of the batches left on the fixed threshold. The trigger thus separates "quiet" from "shifted" conditions without labels, so anchoring cost is paid mostly where it is needed.
 
 ### 4.6 Scene-level variation
 
@@ -104,7 +104,9 @@ On the public split of MVTec AD 2, illumination shift breaks the operating point
 
 **Figure 1.** Operating points of the 39 non-regular conditions, from the fixed t95 threshold (open circles) to MAT (filled diamonds), for wide ResNet-50-2, ResNet-18 and DINOv2 ViT-S/14. Colour: lighting group. Source: `figures_paper5/Fig1_operating_points.pdf`.
 
-**Figure 2.** Shape and location of the condition-level good-score distribution: inter-quartile-range ratio (condition / regular) against normalised median shift delta / median(regular), per backbone. Shaded band: ±25% shape change. Source: `figures_paper5/Fig2_shape_shift.pdf`.
+**Figure 2.** Shape and location of the condition-level good-score distribution: inter-quartile-range ratio (condition / regular) against normalised median shift delta / median(regular), per backbone. Horizontal axis symmetric-log and vertical axis log, so all 39 conditions per backbone are shown. Shaded band: ±25% shape change. Source: `figures_paper5/Fig2_shape_shift.pdf`.
+
+**Figure 3.** Threshold-only repair families over the 39 non-regular conditions. (a) Shrinkage knob: mean FPR (solid) and TPR (dashed) as λ moves from 0 (fixed t95) to 1 (MAT) in t95 + λ·delta(c), per backbone. (b) Label-free trigger: mean FPR (solid) and TPR (dashed) as the batches with the largest u25 are anchored, from 0/39 (fixed) to 39/39 (MAT); dots mark the 0/39, 10/39, 20/39 and 39/39 policies of Table 4 (filled = FPR, open = TPR). Source: `figures_paper5/Fig3_lambda_trigger.pdf`.
 
 ## Tables
 

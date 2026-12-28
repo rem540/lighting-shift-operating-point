@@ -4,7 +4,7 @@ Code, derived tables and manuscript for the paper
 
 > *Illumination shift breaks the threshold: false-alarm operating points of anomaly detectors on MVTec AD 2*
 
-(submitted to the Journal of Electronic Imaging; the repository is kept **private** until the paper is accepted).
+Manuscript prepared for submission to the Journal of Electronic Imaging (SPIE).
 
 ## What the paper measures
 
@@ -22,17 +22,19 @@ batch trigger (u25) that anchors only the batches whose unlabeled score lower qu
   - `n4_v3_maps.py`, `n4_v3_aupro.py` - test_public / test_private / test_private_mixed maps and AU-PRO
   - `n4_v4_selective.py` - label-free trigger (u25) and the trigger table
   - `n4_v1_bootstrap.py` - bootstrap 95% CIs (B = 1,000 over the 39 conditions)
-  - `make_figs_n5.py` - Fig. 1 and Fig. 2;  `make_n5_jei.py` - builds the SPIE (spieman) package from `manuscript_v1.md`
-- `data/` - derived tables: `tables_paper5.json` (Tables 1-3), `tables_paper5_ci.json` (Table 5),
-  `v3_aupro_{wrn50,rn18,dinov2}.json` (AU-PRO on test_public), `n4_v4_selective.json` (Table 4)
-- `figures/` - `Fig1_operating_points.pdf`, `Fig2_shape_shift.pdf`
+  - `make_figs_n5.py` - Fig. 1, Fig. 2, Fig. 3 + `tables_paper5.json`;  `make_n5_jei.py` - builds the SPIE
+    (spieman) package from `manuscript_v1.md`
+- `data/` - derived tables: `n4_v2_thresholds.json` (per-condition threshold family, source for Tables 1-3 and
+  Fig. 1-3), `tables_paper5.json` (Tables 1-3), `tables_paper5_ci.json` (Table 5),
+  `v3_aupro_{wrn50,rn18,dinov2}.json` (AU-PRO on test_public), `n4_v4_selective.json` (Table 4 and Fig. 3b)
+- `figures/` - `Fig1_operating_points.pdf`, `Fig2_shape_shift.pdf`, `Fig3_lambda_trigger.pdf`
 - `manuscript/` - `manuscript_v1.md` (source), `paper.tex` / `paper.pdf` (spieman), `cover_letter.*`,
   `abstract_plain.txt`, `keywords_plain.txt`
 
 ## Regenerating
 
 ```bash
-python code/make_figs_n5.py      # Fig. 1, Fig. 2 + tables_paper5.json (needs the v2 files in place)
+python code/make_figs_n5.py      # Fig. 1-3 + tables_paper5.json (copy data/*.json next to the script first)
 python code/make_n5_jei.py       # rebuild submission_JEI/ from manuscript_v1.md (needs spieman.cls)
 ```
 

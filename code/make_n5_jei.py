@@ -135,7 +135,7 @@ def main():
     (OUT / "figures").mkdir(parents=True)
     for k, v in keep.items():
         (OUT / k).write_bytes(v)
-    for f in ("Fig1_operating_points.pdf", "Fig2_shape_shift.pdf"):
+    for f in ("Fig1_operating_points.pdf", "Fig2_shape_shift.pdf", "Fig3_lambda_trigger.pdf"):
         shutil.copy2(FIG_SRC / f, OUT / "figures" / f)
     for sty in ("spieman.cls", "authblk.sty", "cite.sty", "lineno.sty", "setspace.sty", "tocloft.sty"):
         shutil.copy2(B_DIR / sty, OUT / sty)
@@ -215,10 +215,11 @@ def main():
 
     fig1 = figure_env("Fig1_operating_points.pdf", fcaps.get("1", ""), "fig:1")
     fig2 = figure_env("Fig2_shape_shift.pdf", fcaps.get("2", ""), "fig:2")
+    fig3 = figure_env("Fig3_lambda_trigger.pdf", fcaps.get("3", ""), "fig:3")
     final_blocks = []
     for o in out:
         if o == "@FIGURES@":
-            final_blocks += [fig1, fig2]
+            final_blocks += [fig1, fig2, fig3]
         else:
             final_blocks.append(o)
     body_tex = "\\section{Introduction}\\label{sec:intro}\n\n" + "\n\n".join(final_blocks)
